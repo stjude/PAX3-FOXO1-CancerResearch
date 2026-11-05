@@ -37,8 +37,8 @@ Computes the mean TPM across three replicates in each of four conditions (`fast_
 
 **This is TPM-expression-ranked preranked GSEA, not differential-expression-ranked GSEA and not single-sample GSEA (ssGSEA).** The original `scoreType = "pos"` and upper-half gene filter are retained.
 
-- **Input TPM matrix:** `../noDeg_fastDeg_slowDeg_p16_TPM.txt` relative to the analysis working directory.
-- **Input gene sets:** `../../Hallmark_57_with_added_sets_BTSEDITED.gmt` relative to the analysis working directory.
+- **Input TPM matrix:** `../_TPM.txt` relative to the analysis working directory.
+- **Input gene sets:** `../../Hallmark_with_added_sets.gmt` relative to the analysis working directory.
 - **Dependencies:** `dplyr`, `clusterProfiler`, `enrichplot`, `ggplot2`, `tidyr`, `pheatmap`, `ComplexHeatmap`, `circlize`.
 - **Environment comments in source:** `module load R/4.3.0` and `module load gcc/12.2.0-rhel8` (confirm on the target HPC).
 - **Run:** `Rscript TPM_ranked_GSEA.R` from the original analysis working directory, after checking relative paths.
@@ -48,7 +48,7 @@ Computes the mean TPM across three replicates in each of four conditions (`fast_
 
 Uses DESeq2 log2 fold changes for the `fast_deg` versus `no_deg` comparison to rank genes for `clusterProfiler::gseGO` against human GO Biological Process annotations. By default, retains genes at or above the median `baseMean`, resolves duplicate symbols by the greatest absolute log2 fold change, and identifies myogenic GO terms by keyword matching on pathway descriptions. Produces ranked genes, GO enrichment tables, and myogenic pathway plots.
 
-- **Input:** `DESeq2_Results_fast_deg_vs_no_deg_2025-09-17.txt` in the working directory.
+- **Input:** `DESeq2_Results.txt` in the working directory.
 - **Required columns:** `Feature.ID`, `baseMean`, `log2FoldChange`; `Feature.ID` must contain gene symbols for the script's `keyType = "SYMBOL"` analysis.
 - **Dependencies:** `clusterProfiler`, `org.Hs.eg.db`, `tidyverse`, `enrichplot`, `ggplot2`.
 - **Run:** `Rscript GO_BP_myogenic_GSEA.R` from the directory containing the DESeq2 results.
