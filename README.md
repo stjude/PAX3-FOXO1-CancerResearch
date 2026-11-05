@@ -58,7 +58,7 @@ Uses DESeq2 log2 fold changes for the `fast_deg` versus `no_deg` comparison to r
 
 Processes a pre-merged Seurat multiome object for P3F and untreated samples. The script performs RNA and ATAC quality control, RNA dimensionality reduction, CSS batch integration, ATAC TF-IDF/LSI and CSS integration, weighted nearest-neighbor (WNN) integration, visualization, and selected cluster subsetting and marker analyses.
 
-- **Primary inputs:** `seurat_multiome_object.rds`, a GRCh38 gene annotation GTF specified by `gtf_path`, and sample-specific ATAC fragment files at the paths defined in `sample_dirs`.
+- **Primary inputs:** seurat_multiome_object.rds, a custom GRCh38 gene annotation GTF containing the mCherry-LTR sequence annotated as a PAX3::FOXO1 fusion gene, and sample-specific ATAC fragment files at the paths defined in sample_dirs.
 - **Intermediate checkpoints:** `seurat_multiome.rds` and `seurat_ATAC.rds` are read later in the script. The annotated version includes limited fallback checkpoint saving; **confirm that saved objects correspond to the intended stage** before using the output for the manuscript. Existing checkpoint files can override newly computed in-memory objects.
 - **Dependencies explicitly loaded:** `Seurat`, `Signac`, `dplyr`, `ggplot2`, `rtracklayer`, `glmGamPoi`, `patchwork`, `GenomicRanges`, `hdf5r`, `Matrix`, `mixtools`, `simspec`, `SeuratObject`, `presto` (and other packages/functions referenced in the script).
 - **HPC environment comments in source:** `module load conda3/202311`; `conda activate seurat403`; `bsub -R "rusage[mem=150000]" -q large_mem Rscript scMultiome_RNA_ATAC.R`. The source also mentions R 4.4.1; verify the actual R and package versions used to generate manuscript results.
