@@ -2,20 +2,22 @@
 
 **Analysis scripts accompanying a manuscript prepared for submission to *Cancer Research*.**
 
-This repository contains annotated R scripts used for computational analyses related to PAX3::FOXO1 (P3F). The scripts retain the original analysis choices, library imports, and HPC environment comments; modifications were intentionally limited to annotations, input checks, selected output exports, and minor execution safeguards.
+This repository contains annotated R and Bash scripts used for computational analyses related to PAX3::FOXO1 (P3F). The scripts retain the original analysis choices, library imports, and HPC environment comments; modifications were intentionally limited to annotations, input checks, selected output exports, and minor execution safeguards.
 
 **Reproducibility status:** The scripts have **not** been validated by an end-to-end rerun using the original input datasets after these edits. Before using this repository as a final manuscript code archive, reproduce the reported figures and numerical results and document the exact software environment.
 
 ## Repository contents
 
-```text
+```
 PAX3-FOXO1-CancerResearch/
 ├── README.md
 ├── .gitignore
 ├── DepMap_DEMETER2_PAX3_FOXO1.R
+├── dependency_score_ranking_25Q3_annotated_github.R
 ├── TPM_ranked_GSEA.R
 ├── GO_BP_myogenic_GSEA.R
-└── scMultiome_RNA_ATAC.R
+├── scMultiome_RNA_ATAC.R
+└── scMultiome_CellRangerARC_reference_count.sh
 ```
 
 ## Analyses and required inputs
@@ -31,7 +33,19 @@ Ranks cell lines by **PAX3** and **FOXO1** DEMETER2 RNAi dependency scores, high
 - **Run:** `Rscript DepMap_DEMETER2_PAX3_FOXO1.R` from the directory containing the CSV.
 - **Note:** Record the precise DepMap data release and the method used to create the subset input.
 
-### 2. Expression-ranked RNA-seq GSEA (`TPM_ranked_GSEA.R`)
+### 2. DepMap 25Q3 CRISPR Chronos gene-effect dependency (`dependency_score_ranking_25Q3_annotated_github.R`)
+
+Ranks cell lines separately by **PAX3** and **FOXO1** Chronos CRISPR gene-effect scores from DepMap Public 25Q3, highlighting eight selected rhabdomyosarcoma cell lines (`CW9019`, `JR`, `RH28`, `RH4`, `RHJT`, `SCMCRM2`, `RH30`, `RH41`). More negative Chronos scores indicate stronger inferred gene dependency. Generates two ranked scatter plots as PDF files; the zero-score dashed line is a reference, **not** a validated dependency threshold.
+
+- **Primary input:** `CRISPRGeneEffect_25Q3.csv` in the working directory, or an alternate gene-effect CSV path supplied as the first command-line argument. The first column contains DepMap ModelIDs; gene columns have headers such as `PAX3 (5077)` and are normalized to gene symbols in the script.
+- **Metadata input:** `CRISPR_(DepMap_Public_25Q2+Score,_Chronos)_subsetted.csv` in the working directory, used for `depmap_id`, `cell_line_display_name`, and `lineage_2`. **This is a 25Q2 metadata source paired with 25Q3 scores**; verify ModelID matching and metadata accuracy before manuscript use.
+- **Dependencies:** `ggrepel`, `ggplot2`, `dplyr`, `readr`, `tidyr`, `forcats`, `stringr`.
+- **Environment comment in source:** `module load R/4.3.0` (verify availability on the target HPC).
+- **Run:** `Rscript dependency_score_ranking_25Q3_annotated_github.R` or `Rscript dependency_score_ranking_25Q3_annotated_github.R /path/to/CRISPRGeneEffect_25Q3.csv` from the directory containing the metadata CSV.
+- **Outputs:** `PAX3_dependency_highlighted_RMS_DepMap_Public_25Q3_<date>_swapped.pdf` and `FOXO1_dependency_highlighted_RMS_DepMap_Public_25Q3_<date>_swapped.pdf`.
+- **Important:** The metadata CSV is read using a fixed column-layout assumption (`colClasses`); verify its schema. Plot x-axis limits are fixed at −2.5 to 1.5 and may omit out-of-range scores. The script does not export ranked tables or interactive HTML plots.
+
+### 3. Expression-ranked RNA-seq GSEA (`TPM_ranked_GSEA.R`)
 
 Computes the mean TPM across three replicates in each of four conditions (`fast_deg`, `no_deg`, `p53_ddp16`, `slow_deg`), ranks genes by mean TPM, retains the upper half of the ranking, and performs positive-score GSEA using `clusterProfiler::GSEA` and a supplied GMT file. Produces per-condition enrichment tables and NES plots, a combined summary, and a selected-pathway NES heatmap.
 
@@ -44,7 +58,7 @@ Computes the mean TPM across three replicates in each of four conditions (`fast_
 - **Run:** `Rscript TPM_ranked_GSEA.R` from the original analysis working directory, after checking relative paths.
 - **Interpretation:** The heatmap uses a fixed NES color scale; values outside the plotted range are visually saturated. Verify that the four named DANIELLI pathways are present in the GMT and resulting tables.
 
-### 3. GO Biological Process myogenic GSEA (`GO_BP_myogenic_GSEA.R`)
+### 4. GO Biological Process myogenic GSEA (`GO_BP_myogenic_GSEA.R`)
 
 Uses DESeq2 log2 fold changes for the `fast_deg` versus `no_deg` comparison to rank genes for `clusterProfiler::gseGO` against human GO Biological Process annotations. By default, retains genes at or above the median `baseMean`, resolves duplicate symbols by the greatest absolute log2 fold change, and identifies myogenic GO terms by keyword matching on pathway descriptions. Produces ranked genes, GO enrichment tables, and myogenic pathway plots.
 
@@ -54,7 +68,7 @@ Uses DESeq2 log2 fold changes for the `fast_deg` versus `no_deg` comparison to r
 - **Run:** `Rscript GO_BP_myogenic_GSEA.R` from the directory containing the DESeq2 results.
 - **Important:** Verify the DESeq2 contrast direction before interpreting positive log2FC or NES as enriched in `fast_deg`. Record the exact GO annotation and package versions.
 
-### 4. Single-cell multiome RNA + ATAC (`scMultiome_RNA_ATAC.R`)
+### 5. Single-cell multiome RNA + ATAC (`scMultiome_RNA_ATAC.R`)
 
 Processes a pre-merged Seurat multiome object for P3F and untreated samples. The script performs RNA and ATAC quality control, RNA dimensionality reduction, CSS batch integration, ATAC TF-IDF/LSI and CSS integration, weighted nearest-neighbor (WNN) integration, visualization, and selected cluster subsetting and marker analyses.
 
@@ -64,6 +78,17 @@ Processes a pre-merged Seurat multiome object for P3F and untreated samples. The
 - **HPC environment comments in source:** `module load conda3/202311`; `conda activate seurat403`; `bsub -R "rusage[mem=150000]" -q large_mem Rscript scMultiome_RNA_ATAC.R`. The source also mentions R 4.4.1; verify the actual R and package versions used to generate manuscript results.
 - **Before running:** Replace `gtf_path <- "work_gft_file"` with an existing GTF path; confirm `sample_dirs`, fragment associations, object metadata, and the working directory.
 - **Note:** This script begins from an existing merged object; it does **not** reproduce upstream FASTQ processing or initial object generation.
+
+### 6. Cell Ranger ARC custom reference and multiome counting (`scMultiome_CellRangerARC_reference_count.sh`)
+
+Historical HPC Bash workflow for creating a custom GRCh38 reference with an mCherry-LTR contig and processing day-15 P3F and untreated single-cell RNA + ATAC libraries using Cell Ranger ARC 2.0.2. The script creates a FASTA contig and GTF entries, submits `cellranger-arc mkref`, then submits separate `cellranger-arc count` jobs for P3F and UT.
+
+- **Inputs:** existing `GRCh38-2020-A-build` reference, `P3F_hg38.config`, `libraries_P3F.csv`, `libraries_UT.csv`, and the custom contig sequence embedded in the script.
+- **Environment:** St. Jude HPC with LSF (`hpcf_interactive`, `bsub`), `conda3/202311`, `seurat403`, `macs2/2.1.1`, and `cellranger-arc/2.0.2` (historical settings; verify availability).
+- **Outputs:** modified reference files and the ARC reference directory, followed by Cell Ranger ARC count output directories for P3F and UT.
+- **Run:** review all paths and annotations, then execute individual sections in order on the designated HPC. `mkref` must finish successfully before the count jobs are submitted.
+- **Critical checks:** the original code creates `hg38_test_mcherry_LTR` but later changes into `hg38_test_mcherry_UTR`; the transcript GTF score field contains `s.`; the GTF coordinates and FASTA length need validation; and the GTF append step is not safe to repeat. The original spelling `mcheeryLTR` is preserved for compatibility with historical filenames. The script has only been syntax-checked, not executed on HPC.
+- **Publication note:** internal HPC paths are retained to minimize changes; review whether these should be redacted before making the repository public. No raw FASTQs, restricted inputs, or generated count outputs are included.
 
 ## Software and execution
 
