@@ -36,9 +36,6 @@
 #module load R/4.3.0
 #module load gcc/12.2.0-rhel8
 #########################GSEA enrichemnt###########
- #https://www.jianshu.com/p/bb7442bb8cad
-
-
   library(dplyr)
   library(clusterProfiler)
   library(enrichplot)
