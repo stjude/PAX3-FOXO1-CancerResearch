@@ -8,8 +8,8 @@
 # Inputs (expected in the working directory unless otherwise specified):
 #   1. CRISPRGeneEffect_25Q3.csv: DepMap 25Q3 Chronos gene-effect matrix.
 #      An alternative input path may be supplied as the first command argument.
-#   2. CRISPR_(DepMap_Public_25Q2+Score,_Chronos)_subsetted.csv:
-#      Older 25Q2 file used ONLY for cell-line display names and lineage.
+#   2. CRISPR_(DepMap_Public_25Q3+Score,_Chronos)_subsetted.csv:
+#      Older 25Q3 file used ONLY for cell-line display names and lineage.
 #      Verify that ModelIDs and metadata are appropriate for the 25Q3 dataset.
 #
 # Outputs:
@@ -40,7 +40,7 @@ library(stringr)
 # Values are Chronos gene effect scores (more negative = more dependent)
 args <- commandArgs(trailingOnly = TRUE)
 infile <- if (length(args) >= 1) args[1] else "CRISPRGeneEffect_25Q3.csv"   # 25Q3 Chronos gene effect
-metafile <- "CRISPR_(DepMap_Public_25Q2+Score,_Chronos)_subsetted.csv"  # 25Q2 annotation source
+metafile <- "CRISPR_(DepMap_Public_25Q3+Score,_Chronos)_subsetted.csv"  # 25Q3 annotation source
 data <- read.csv(infile, check.names = FALSE)
 colnames(data)[1] <- "depmap_id"
 colnames(data) <- sub(" \\([0-9]+\\)$", "", colnames(data))   # "PAX3 (5077)" -> "PAX3"
