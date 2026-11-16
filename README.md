@@ -43,7 +43,7 @@ Ranks cell lines separately by **PAX3** and **FOXO1** Chronos CRISPR gene-effect
 
 - **Primary input:** `CRISPRGeneEffect_25Q3.csv` in the working directory, or an alternate gene-effect CSV path supplied as the first command-line argument. The first column contains DepMap ModelIDs; gene columns have headers such as `PAX3 (5077)` and are normalized to gene symbols in the script.
 - **Download:** DepMap Public 25Q3 (CRISPR, `CRISPRGeneEffect.csv`): https://depmap.org/portal/data_page/?tab=allData
-- **Metadata input:** `CRISPR_(DepMap_Public_25Q2+Score,_Chronos)_subsetted.csv` in the working directory, used for `depmap_id`, `cell_line_display_name`, and `lineage_2`. **This is a 25Q2 metadata source paired with 25Q3 scores**; verify ModelID matching and metadata accuracy before manuscript use.
+- **Metadata input:** `CRISPR_(DepMap_Public_25Q2+Score,_Chronos)_subsetted.csv` in the working directory, used for `depmap_id`, `cell_line_display_name`, and `lineage_2`. Verify ModelID matching and metadata accuracy before manuscript use.
 - **Dependencies:** `ggrepel`, `ggplot2`, `dplyr`, `readr`, `tidyr`, `forcats`, `stringr`.
 - **Run:** `Rscript scripts/DepMap_CRISPR_25Q3_PAX3_FOXO1.R` or `Rscript scripts/DepMap_CRISPR_25Q3_PAX3_FOXO1.R /path/to/CRISPRGeneEffect_25Q3.csv` from the directory containing the metadata CSV.
 - **Outputs:** `PAX3_dependency_highlighted_RMS_DepMap_Public_25Q3_<date>_swapped.pdf` and `FOXO1_dependency_highlighted_RMS_DepMap_Public_25Q3_<date>_swapped.pdf`.
