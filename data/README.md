@@ -7,7 +7,7 @@
 | same | `CRISPR_(DepMap_Public_25Q2+Score,_Chronos)_subsetted.csv` | Data Explorer export (25Q2): https://depmap.org/portal/data_explorer_2/ |
 | `TPM_ranked_GSEA.R` | `TPM_matrix.txt`, `Hallmark_with_added_sets.gmt` | Study RNA-seq (accession TBD); MSigDB Hallmark: https://www.gsea-msigdb.org/gsea/msigdb |
 | `GO_BP_myogenic_GSEA.R` | `DESeq2_Results.txt` | DESeq2 output of the study RNA-seq (accession TBD) |
-| `scMultiome_RNA_ATAC.R` | `seurat_multiome_object.rds` | GEO GSEXXXXXX (see "Pre-merged object" below) |
+| `scMultiome_RNA_ATAC.R` | `seurat_multiome_object.rds` | GEO GSE327447 (see "Pre-merged object" below) |
 
 ## Pre-merged object (`seurat_multiome_object.rds`)
 The processed, merged single-cell multiome Seurat object is deposited in GEO as processed single-cell data:
