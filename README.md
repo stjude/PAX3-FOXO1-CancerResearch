@@ -104,9 +104,10 @@ Input data and reference files are not included automatically in this repository
 
 The repository is initially **private** under the St. Jude GitHub organization. Public release requires the institution's applicable review and ServiceNow process. This README does not assert that the code has been independently reproduced, that the repository is public, or that the manuscript has been accepted.
 
-## License and citation
+## License
 
-No open-source license is declared at this stage; to be selected after institutional review. Add the manuscript citation, DOI, and data accession numbers when available.
+This project is licensed under the GNU General Public License
+version 3 (GPL-3.0). See the [LICENSE](LICENSE) file for details.
 
 ## Disclaimer
 
