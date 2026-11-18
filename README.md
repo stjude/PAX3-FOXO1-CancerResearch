@@ -12,6 +12,7 @@ This repository contains annotated R and Bash scripts used for computational ana
 PAX3-FOXO1-CancerResearch/
 ├── README.md
 ├── DISCLAIMER.md
+├── LICENSE.txt
 ├── .gitignore
 ├── data/README.md          (input files and download links)
 ├── reference/README.md     (custom GTF entry for the mCherry-LTR / PAX3::FOXO1 construct)
