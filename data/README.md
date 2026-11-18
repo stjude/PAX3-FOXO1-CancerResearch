@@ -11,7 +11,7 @@
 
 ## Pre-merged object (`seurat_multiome_object.rds`)
 The processed, merged single-cell multiome Seurat object is deposited in GEO as processed single-cell data:
-**GEO accession: GSEXXXXXX** (replace with the accession or submission reference; also cite it in the manuscript Data Availability statement).
+**GEO accession: GSE327447 (replace with the accession or submission reference; also cite it in the manuscript Data Availability statement).
 Download it from the GEO series page and save it as `seurat_multiome_object.rds` in the working directory.
 
 How it was built: `cellranger-arc count` per library against the custom reference (see `reference/README.md`),
